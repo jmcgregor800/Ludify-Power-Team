@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Power Team P&amp;L Snapshot — Ludify Group</title>
+<link rel="stylesheet" href="colors_and_type.css"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ludify-ink);color:#fff;font-family:var(--font-body);font-size:var(--text-md);line-height:var(--leading-normal);min-height:100vh;display:flex;flex-direction:column}
+  img{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer}
+  ::selection{background:var(--ludify-peach)}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;width:100%}
+
+  .eyebrow{
+    font-family:var(--font-display);font-weight:600;font-size:13px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--ludify-coral);
+  }
+  .rule-coral-s{border-top:1px solid var(--ludify-coral);width:48px;margin:14px 0 22px}
+
+  .btn-coral{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--ludify-coral);color:#fff;border:0;border-radius:8px;
+    padding:16px 24px;font-weight:600;font-size:15px;text-decoration:none;
+    border-bottom:none;
+    transition:background var(--dur-hover) var(--ease-brand),transform var(--dur-press) var(--ease-brand);
+  }
+  .btn-coral:hover{background:var(--ludify-coral-dark);border-bottom:none}
+  .btn-coral:active{transform:scale(.98)}
+  .btn-coral svg{width:18px;height:18px}
+
+  /* ── CTA section ───────────────────────────────────────────── */
+  .cta{background:var(--ludify-ink);color:#fff;padding:96px 0;flex:1;display:flex;align-items:center}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;width:100%}
+
+  .cta-left h2{
+    font-family:var(--font-display);font-weight:700;font-size:60px;
+    line-height:1.06;letter-spacing:-.02em;color:#fff;
+  }
+  .cta-left h2 em{font-style:normal;color:var(--ludify-peach)}
+  .cta-left .lead{margin-top:24px;font-size:17px;line-height:1.6;color:var(--n-300);max-width:440px}
+
+  .cta-meta{margin-top:48px;padding-top:32px;border-top:1px solid var(--border-inverse);display:flex;flex-direction:column;gap:20px}
+  .cta-meta .row{display:flex;gap:14px;align-items:flex-start}
+  .cta-meta .row svg{width:20px;height:20px;color:var(--ludify-peach);flex-shrink:0;margin-top:2px}
+  .cta-meta .row .t{font-size:14px;color:var(--n-200);line-height:1.55}
+  .cta-meta .row .t strong{color:#fff;font-weight:600;display:block;margin-bottom:2px;font-size:15px}
+
+  /* ── Form card ─────────────────────────────────────────────── */
+  .form-card{
+    background:#fff;color:var(--ludify-ink);
+    border-radius:var(--radius-xl);padding:40px;
+    box-shadow:var(--shadow-2);
+  }
+  .form-card .eyebrow{color:var(--ludify-coral)}
+  .form-card h3{
+    font-family:var(--font-display);font-weight:700;font-size:32px;
+    line-height:1.1;letter-spacing:-.01em;margin-top:10px;
+  }
+  .form-stack{display:flex;flex-direction:column;gap:18px;margin-top:28px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field label{
+    display:block;font-family:var(--font-display);font-weight:600;font-size:12px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--n-700);margin-bottom:8px;
+  }
+  .field input,.field select{
+    width:100%;padding:13px 14px;background:#fff;
+    border:1px solid var(--border-strong);border-radius:var(--radius-md);
+    color:var(--ludify-ink);font-size:15px;font-family:inherit;outline:none;
+    transition:border-color var(--dur-hover) var(--ease-brand);
+  }
+  .field input::placeholder{color:var(--n-500)}
+  .field input:focus,.field select:focus{border-color:var(--ludify-coral);box-shadow:0 0 0 3px rgba(207,87,85,0.12)}
+  .field select{
+    appearance:none;cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1L6 6L11 1' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;
+  }
+  .form-submit{width:100%;margin-top:8px}
+  .fine{font-size:12px;color:var(--n-600);text-align:center;margin-top:4px;line-height:1.5}
+
+  /* ── Footer ─────────────────────────────────────────────────── */
+  .footer{background:var(--ludify-ink);color:#fff;padding:40px 0;border-top:1px solid var(--border-inverse)}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  .footer-logo{height:28px;opacity:.85}
+  .broker{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+  .plate{border:1.5px solid #fff;border-radius:6px;padding:3px 10px;font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:.05em;transform:scaleX(-1);display:inline-block}
+  .legal{font-size:12px;color:var(--n-600)}
+
+  /* ── Thank-you overlay ──────────────────────────────────────── */
+  .overlay{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px}
+  .overlay.active{display:flex}
+  .overlay-card{background:#fff;border-radius:var(--radius-xl);padding:48px;max-width:480px;width:100%;text-align:center}
+  .overlay-card .check-circle{width:56px;height:56px;border-radius:50%;background:var(--ludify-peach);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:var(--ludify-coral-deep)}
+  .overlay-card .check-circle svg{width:28px;height:28px}
+  .overlay-card h3{font-family:var(--font-display);font-weight:700;font-size:32px;line-height:1.1;letter-spacing:-.01em;color:var(--ludify-ink)}
+  .overlay-card p{margin-top:10px;font-size:15px;color:var(--n-700);line-height:1.55}
+  .overlay-card .btn-coral{margin-top:24px;width:100%}
+
+  /* ── Responsive ─────────────────────────────────────────────── */
+  @media(max-width:960px){
+    .cta{padding:64px 0}
+    .cta-left h2{font-size:44px}
+    .cta-grid{grid-template-columns:1fr;gap:48px}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px}
+    .cta-left h2{font-size:36px}
+    .form-row{grid-template-columns:1fr}
+    .form-card{padding:28px 22px}
+    .footer-inner{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<!-- ── CTA / Lead Capture ──────────────────────────────────────── -->
+<section class="cta" id="download">
+  <div class="wrap cta-grid">
+
+    <div class="cta-left">
+      <div class="eyebrow">Free Download</div>
+      <div class="rule-coral-s"></div>
+      <h2>Get the Power Team <em>P&amp;L Snapshot.</em></h2>
+      <p class="lead">Enter your info and we'll send the full P&amp;L straight to your inbox. No calls you didn't ask for.</p>
+
+      <div class="cta-meta">
+        <div class="row">
+          <!-- trending-up icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.5 4.5L21.75 7.5M21.75 7.5H15.75m6 0v6"/>
+          </svg>
+          <div class="t">
+            <strong>$135K → $625K take-home.</strong>
+            The full year-by-year P&amp;L from today through Year 4 — GCI, showing-partner comp, operating costs, net.
+          </div>
+        </div>
+        <div class="row">
+          <!-- currency icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-2.25 0-4-1.5-4-3.5S9.75 5 12 5c1.152 0 2.303.44 3.182 1.318"/>
+          </svg>
+          <div class="t">
+            <strong>Most agents undercharge by $2–5K per deal.</strong>
+            Exact showing-partner comp, mortgage-partner revenue, marketing credits, brokerage benefits ($6K cap, rev share, stock match).
+          </div>
+        </div>
+        <div class="row">
+          <!-- building icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z"/>
+          </svg>
+          <div class="t">
+            <strong>Each market, 2 Power Teams max.</strong>
+            Once two are in place, the market is closed — full details inside.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="eyebrow">The Snapshot</div>
+      <h3>Send me the P&amp;L.</h3>
+      <form id="leadForm" class="form-stack" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="field">
+            <label for="fname">First name</label>
+            <input type="text" id="fname" name="first_name" placeholder="Jane" required/>
+          </div>
+          <div class="field">
+            <label for="lname">Last name</label>
+            <input type="text" id="lname" name="last_name" placeholder="Smith" required/>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" required/>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567"/>
+        </div>
+        <div class="field">
+          <label for="volume">Current annual volume</label>
+          <select id="volume" name="volume">
+            <option value="">Select a range</option>
+            <option value="under-5m">Under $5M</option>
+            <option value="5-10m">$5M – $10M</option>
+            <option value="10-20m">$10M – $20M</option>
+            <option value="20m+">$20M+</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-coral form-submit">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+          </svg>
+          Download the P&amp;L Snapshot
+        </button>
+        <p class="fine">By downloading you agree to receive one follow-up from Ludify Group. We never share your info.</p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <img src="assets/ludify-group-logo.png" alt="Ludify Group" class="footer-logo"/>
+      <div class="broker">
+        <span>Brokered by</span>
+        <span class="plate">real</span>
+        <span>Real Broker, LLC</span>
+      </div>
+      <div class="legal">© 2026 Ludify Group · DRE 02184392 · Equal Housing Opportunity</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Thank-you overlay ───────────────────────────────────────── -->
+<div class="overlay" id="thankYou">
+  <div class="overlay-card">
+    <div class="check-circle">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+      </svg>
+    </div>
+    <h3>You're in.</h3>
+    <p>Click below to grab the Power Team P&amp;L Snapshot. A copy is on its way to your inbox.</p>
+    <a href="power-team-pl-snapshot.pdf" download class="btn-coral" onclick="closeOverlay()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+      </svg>
+      Download PDF
+    </a>
+  </div>
+</div>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    console.log('Lead captured:', data);
+    document.getElementById('thankYou').classList.add('active');
+  }
+  function closeOverlay() {
+    setTimeout(() => document.getElementById('thankYou').classList.remove('active'), 600);
+  }
+  document.getElementById('thankYou').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+</script>
+</body>
+</html>
